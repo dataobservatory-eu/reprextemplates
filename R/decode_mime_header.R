@@ -13,39 +13,49 @@ decode_mime_header <- function(x) {
       regexec("^=\\?([^?]+)\\?([BbQq])\\?([^?]*)\\?=$", word)
     )[[1]]
 
-    if (length(parts) != 4L) return(word)
+    if (length(parts) != 4L) {
+      return(word)
+    }
 
     charset <- parts[2]
     encoding <- toupper(parts[3])
     value <- parts[4]
 
-    tryCatch({
-      if (encoding == "B") {
-        bytes <- base64enc::base64decode(value)
-        value <- rawToChar(bytes)
-      } else {
-        value <- gsub("_", " ", value, fixed = TRUE)
-        value <- gsub("=([0-9A-Fa-f]{2})", "%\\1", value)
-        value <- utils::URLdecode(value)
-      }
+    tryCatch(
+      {
+        if (encoding == "B") {
+          bytes <- base64enc::base64decode(value)
+          value <- rawToChar(bytes)
+        } else {
+          value <- gsub("_", " ", value, fixed = TRUE)
+          value <- gsub("=([0-9A-Fa-f]{2})", "%\\1", value)
+          value <- utils::URLdecode(value)
+        }
 
-      decoded <- iconv(value, from = charset, to = "UTF-8")
-      if (is.na(decoded)) word else decoded
-    }, error = function(e) word)
+        decoded <- iconv(value, from = charset, to = "UTF-8")
+        if (is.na(decoded)) word else decoded
+      },
+      error = function(e) word
+    )
   }
 
   vapply(x, function(value) {
-    if (is.na(value)) return(NA_character_)
+    if (is.na(value)) {
+      return(NA_character_)
+    }
 
     # Whitespace between adjacent encoded words is not displayed.
     value <- gsub(
-      "(?<=\\?=)[ \t]+(?==\\?)", "", value, perl = TRUE
+      "(?<=\\?=)[ \t]+(?==\\?)", "", value,
+      perl = TRUE
     )
 
     pattern <- "=\\?[^?]+\\?[BbQq]\\?[^?]*\\?="
     matches <- regmatches(value, gregexpr(pattern, value))[[1]]
 
-    if (!length(matches)) return(value)
+    if (!length(matches)) {
+      return(value)
+    }
 
     decoded <- vapply(matches, decode_word, character(1))
     regmatches(value, gregexpr(pattern, value)) <- list(decoded)

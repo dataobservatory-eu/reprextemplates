@@ -13,11 +13,13 @@
 #' @return Invisibly returns output paths, attachment manifest and count.
 #' @export
 concat_thunderbird_messages <- function(
-    source_dir, output_file = "thunderbird-review.qmd",
-    copy_attachments = TRUE, title = "Correspondence archive",
-    group_by = c("none", "day", "week", "month", "sender",
-                 "day_sender", "week_sender", "month_sender")) {
-
+  source_dir, output_file = "thunderbird-review.qmd",
+  copy_attachments = TRUE, title = "Correspondence archive",
+  group_by = c(
+    "none", "day", "week", "month", "sender",
+    "day_sender", "week_sender", "month_sender"
+  )
+) {
   # ----- Validate paths -----
 
   group_by <- match.arg(group_by)
@@ -40,8 +42,11 @@ concat_thunderbird_messages <- function(
 
     field <- function(key) {
       value <- grep(paste0("^", key, ":"), header,
-                    value = TRUE, ignore.case = TRUE)
-      if (!length(value)) return("")
+        value = TRUE, ignore.case = TRUE
+      )
+      if (!length(value)) {
+        return("")
+      }
       trimws(sub("^[^:]+:\\s*", "", value[1]))
     }
 
@@ -69,7 +74,8 @@ concat_thunderbird_messages <- function(
   }
 
   files <- list.files(
-    source_dir, pattern = "\\.txt$", recursive = TRUE,
+    source_dir,
+    pattern = "\\.txt$", recursive = TRUE,
     full.names = TRUE, ignore.case = TRUE
   )
 
@@ -90,8 +96,7 @@ concat_thunderbird_messages <- function(
 
   period_type <- sub("_sender$", "", group_by)
 
-  period <- switch(
-    period_type,
+  period <- switch(period_type,
     day = format(dates, "%Y-%m-%d", tz = "UTC"),
     week = format(dates, "%G-W%V", tz = "UTC"),
     month = format(dates, "%Y-%m", tz = "UTC"),
@@ -120,7 +125,8 @@ concat_thunderbird_messages <- function(
   # ----- Discover attachments -----
 
   assets <- list.files(
-    source_dir, recursive = TRUE, full.names = TRUE
+    source_dir,
+    recursive = TRUE, full.names = TRUE
   )
 
   assets <- assets[grepl("(^|/)Attachments/", assets)]
@@ -154,11 +160,13 @@ concat_thunderbird_messages <- function(
 
     common <- 0L
     while (common < min(length(file), length(from)) &&
-           file[common + 1L] == from[common + 1L]) {
+      file[common + 1L] == from[common + 1L]) {
       common <- common + 1L
     }
 
-    if (common == 0L) return(paste(file, collapse = "/"))
+    if (common == 0L) {
+      return(paste(file, collapse = "/"))
+    }
 
     parts <- c(
       rep("..", length(from) - common),
@@ -201,22 +209,24 @@ concat_thunderbird_messages <- function(
     subject <- if (nzchar(msg$subject)) msg$subject else "(No subject)"
 
     if (!is.null(group1) &&
-        !identical(group1[i], previous_group1)) {
+      !identical(group1[i], previous_group1)) {
       lines <- c(lines, paste0("# ", escape_md(group1[i])), "")
       previous_group1 <- group1[i]
       previous_group2 <- NULL
     }
 
     if (!is.null(group2) &&
-        !identical(group2[i], previous_group2)) {
+      !identical(group2[i], previous_group2)) {
       lines <- c(lines, paste0("## ", escape_md(group2[i])), "")
       previous_group2 <- group2[i]
     }
 
     lines <- c(
       lines,
-      paste0(heading_level, " ", escape_md(subject),
-             " {#email-", i, "}"),
+      paste0(
+        heading_level, " ", escape_md(subject),
+        " {#email-", i, "}"
+      ),
       "",
       paste0("**From:** ", escape_md(msg$from), "  "),
       paste0("**To:** ", escape_md(msg$to), "  "),
@@ -306,7 +316,8 @@ concat_thunderbird_messages <- function(
   )
 
   utils::write.csv(
-    index, manifest_file, row.names = FALSE, fileEncoding = "UTF-8"
+    index, manifest_file,
+    row.names = FALSE, fileEncoding = "UTF-8"
   )
 
   invisible(list(

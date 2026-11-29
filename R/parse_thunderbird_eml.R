@@ -12,8 +12,10 @@ parse_thunderbird_eml <- function(source_dir) {
   }
 
   files <- unlist(lapply(source_dir, function(path) {
-    list.files(path, pattern = "\\.eml$", recursive = TRUE,
-               full.names = TRUE, ignore.case = TRUE)
+    list.files(path,
+      pattern = "\\.eml$", recursive = TRUE,
+      full.names = TRUE, ignore.case = TRUE
+    )
   }), use.names = FALSE)
 
   if (!length(files)) stop("No EML files found.")
@@ -37,8 +39,11 @@ parse_thunderbird_eml <- function(source_dir) {
 
     field <- function(name) {
       hit <- grep(paste0("^", name, ":"), headers,
-                  value = TRUE, ignore.case = TRUE)
-      if (!length(hit)) return(NA_character_)
+        value = TRUE, ignore.case = TRUE
+      )
+      if (!length(hit)) {
+        return(NA_character_)
+      }
       trimws(sub("^[^:]+:", "", hit[1]))
     }
 
