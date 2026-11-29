@@ -1,6 +1,6 @@
 Package: reprextemplates
 Title: Reprex Media Asset Templates And Utilities
-Version: 0.2.13
+Version: 0.2.14
 Authors@R: 
     person("Daniel", "Antal", 
            email = "daniel.antal@dataobservatory.eu", 
@@ -35,6 +35,7 @@ Imports:
 Suggests:
     covr,
     rmarkdown,
+    rsvg,
     testthat (>= 3.0.0)
 Config/testthat/edition: 3
 VignetteBuilder: knitr
