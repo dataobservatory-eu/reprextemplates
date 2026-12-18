@@ -24,6 +24,7 @@ export(palette_europe_countries)
 export(parse_thunderbird_eml)
 export(rename_dir_files)
 export(rename_ppt_slides)
+export(render_svg_assets)
 export(reprex_palette)
 export(scan_embedded)
 importFrom(assertthat,assert_that)
@@ -60,6 +61,13 @@ importFrom(knitr,
   is_latex_output,
   kable
 )
+importFrom(magick,
+  image_background,
+  image_info,
+  image_read,
+  image_write
+)
+importFrom(rsvg,rsvg_png)
 importFrom(stringr,str_trim)
 importFrom(tibble,
   tibble,
