@@ -1,3 +1,11 @@
+# reprextemplates 0.2.15
+* Add `render_svg_assets()` to generate PNG, WebP, JPEG and TIFF 
+  assets from SVG files recursively.
+
+# reprextemplates 0.2.14
+* Add `create_illustration_catalogue()` to generate recursive 
+  illustration catalogues in Quarto with SVG previews.
+
 # reprextemplates 0.2.13
 * Add `contact_thunderbird_messages()`, `parse_thunderbird_email()` and 
   `decode_mime_header()`.
