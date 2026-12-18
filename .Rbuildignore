@@ -22,3 +22,9 @@
 ^Meta$
 ^data-raw$
 ^delini\.qmd$
+^data-raw/james$
+^data-raw/mzh-correspondence_files$
+^data-raw/openmuse$
+^data-raw/OpenMusE*\.*$
+^data-raw/openmuse-correspondence*\.*$
+^data-raw/tests\.zip$
