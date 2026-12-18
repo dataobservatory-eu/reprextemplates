@@ -14,7 +14,7 @@ create_svg_fixture <- function(path, width = 200L, height = 100L) {
       '<svg xmlns="http://www.w3.org/2000/svg" ',
       'width="%d" height="%d" viewBox="0 0 %d %d">',
       '<rect width="%d" height="%d" fill="steelblue"/>',
-      '</svg>'
+      "</svg>"
     ),
     width, height,
     width, height,
